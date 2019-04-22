@@ -42,10 +42,27 @@
 
 3. 检查BCH节点运行状况: curl --user bch --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockcount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:8333/
 
+4. BSV的搭建和BCH类似，Docker镜像地址: dymurray/bitcoin-sv-bitd
+
 ### BCH 测试网资源
 ----
 * 水龙头:[https://coinfaucet.eu/en/bch-testnet/](https://coinfaucet.eu/en/bch-testnet/)
 * 浏览器:[https://explorer.bitcoin.com/tbch](https://explorer.bitcoin.com/tbch)
+
+
+
+### LTC Testnet
+----
+* Docker镜像:[https://github.com/uphold/docker-litecoin-core](https://github.com/uphold/docker-litecoin-core)
+* 浏览器:[https://chain.so/testnet/ltc](https://chain.so/testnet/ltc)
+* 水龙头:[https://faucet.xblau.com/](https://faucet.xblau.com/)
+
+**部署Litecoin的命令和BCH类似，不作叙述**
+
+
+### EOS Testnet
+----
+EOS由于其系统架构的复杂性，区块数量多，交易结构复杂等特性，导致其部署是一个较为复杂，坑也比较多，本人运用Docker也只能勉强运行起来测试网，且并没有完全完整的将测试网同步下来，因此也简单的在这记录一下节点部署的经历
 
 ### XRP Testnet
 ----
