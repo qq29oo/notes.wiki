@@ -27,4 +27,26 @@
 
 ### BCH Testnet
 ----
+1. Docker镜像: uphold/bitcoin-abc
+
+2. 启动BCH测试网: docker run --env BITCOIN_ABC_DATA=/home/bitcoin/.bitcoin -p 8333:8333  -it uphold/bitcoin-abc \
+-printtoconsole \
+-testnet \
+-rpcbind=0.0.0.0 \
+-rpcport=8333 \
+-rpcallowip=0.0.0.0/0 \
+-rpcpassword=bch \
+-rpcuser=bch 
+
+**注意password和user的设置**
+
+3. 检查BCH节点运行状况: curl --user bch --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "getblockcount", "params": [] }' -H 'content-type: text/plain;' http://127.0.0.1:8333/
+
+### BCH 测试网资源
+----
+* 水龙头:[https://coinfaucet.eu/en/bch-testnet/](https://coinfaucet.eu/en/bch-testnet/)
+* 浏览器:[https://explorer.bitcoin.com/tbch](https://explorer.bitcoin.com/tbch)
+
+### XRP Testnet
+----
 
