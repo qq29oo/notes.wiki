@@ -68,9 +68,18 @@ EOS由于其系统架构的复杂性，区块数量多，交易结构复杂等�
 
 Docker部署官方的资料:[https://github.com/EOSIO/eos/tree/master/Docker](https://github.com/EOSIO/eos/tree/master/Docker)
 
+
 ----
 1. 下载eos官方镜像:docker pull eosio/eos
 2. 启动镜像:
+
+### EOS 一些开发资源
+------
+* p2p-address列表: [Mainnet](https://eosnodes.privex.io/?config=1)
+* p2p-address列表: [Testnet](http://monitor.jungletestnet.io/#p2p)
+* Jungle Testnet Monitor:[http://monitor.jungletestnet.io/#home](http://monitor.jungletestnet.io/#home)
+* Mainnet Monitor:[https://bloks.io/](https://bloks.io/)
+* 开发者文档:[https://developers.eos.io/eosio-nodeos/docs/overview-1](https://developers.eos.io/eosio-nodeos/docs/overview-1)
 
 
 
