@@ -80,7 +80,8 @@ Docker部署官方的资料:[https://github.com/EOSIO/eos/tree/master/Docker](ht
 * Jungle Testnet Monitor:[http://monitor.jungletestnet.io/#home](http://monitor.jungletestnet.io/#home)
 * Mainnet Monitor:[https://bloks.io/](https://bloks.io/)
 * 开发者文档:[https://developers.eos.io/eosio-nodeos/docs/overview-1](https://developers.eos.io/eosio-nodeos/docs/overview-1)
-
+* Mainnet靠谱的History api:[https://public.eosinfra.io](https://public.eosinfra.io)
+* Testnet History api:[http://junglehistory.cryptolions.io:18888](http://junglehistory.cryptolions.io:18888)
 
 
 ### XRP Testnet
