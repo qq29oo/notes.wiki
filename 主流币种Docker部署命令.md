@@ -87,3 +87,4 @@ Docker部署官方的资料:[https://github.com/EOSIO/eos/tree/master/Docker](ht
 ### XRP Testnet
 ----
 
+XRP币的系统比较复杂，作者对其的研究尚浅，docker节点也同样的没有运行起来，后续再补充
