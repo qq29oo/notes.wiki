@@ -86,5 +86,12 @@ Docker部署官方的资料:[https://github.com/EOSIO/eos/tree/master/Docker](ht
 
 ### XRP Testnet
 ----
+* Testnet Json-Rpc:[https://s.altnet.rippletest.net:51234](https://s.altnet.rippletest.net:51234)
+* Testnet 水龙头:[https://developers.ripple.com/xrp-test-net-faucet.html](https://developers.ripple.com/xrp-test-net-faucet.html)
+* Testnet Explprer:[http://ripplerm.github.io/ripple-wallet/](http://ripplerm.github.io/ripple-wallet/)
+* Testnet Data V2 Api:[https://testnet.data.api.ripple.com/v2/](https://testnet.data.api.ripple.com/v2/)**但该api获取的最新区块一直是旧的**
+* Mainnet Json-Rpc:[https://s1.ripple.com:51234](https://s1.ripple.com:51234)
+
+
 
 XRP币的系统比较复杂，作者对其的研究尚浅，docker节点也同样的没有运行起来，后续再补充
