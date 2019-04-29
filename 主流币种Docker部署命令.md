@@ -92,6 +92,6 @@ Docker部署官方的资料:[https://github.com/EOSIO/eos/tree/master/Docker](ht
 * Testnet Data V2 Api:[https://testnet.data.api.ripple.com/v2/](https://testnet.data.api.ripple.com/v2/)**但该api获取的最新区块一直是旧的**
 * Mainnet Json-Rpc:[https://s1.ripple.com:51234](https://s1.ripple.com:51234)
 
-
-
-XRP币的系统比较复杂，作者对其的研究尚浅，docker节点也同样的没有运行起来，后续再补充
+### 节点集群
+----
+有了这么多的代币的节点，作者所在的交易所则采用的是Kuberntes来进行所有的节点容器管理，为不同的节点分配特定的IP地址用于访问
