@@ -24,7 +24,7 @@
 * Ropsten 浏览器:[https://ropsten.etherscan.io/](https://ropsten.etherscan.io/)
 * Rinkeby 水龙头:[https://www.rinkeby.io/#faucet](https://www.rinkeby.io/#faucet)
 * Rinkeby 浏览器:[https://www.rinkeby.io/#explorer](https://www.rinkeby.io/#explorer)
-
+* Rinkeby水龙头使用方法:[http://suanbing.com/1552.html](http://suanbing.com/1552.html)
 ### BCH Testnet
 ----
 1. Docker镜像: uphold/bitcoin-abc
@@ -48,7 +48,7 @@
 ----
 * 水龙头:[https://coinfaucet.eu/en/bch-testnet/](https://coinfaucet.eu/en/bch-testnet/)
 * 浏览器:[https://explorer.bitcoin.com/tbch](https://explorer.bitcoin.com/tbch)
-
+* 在线钱包(方便测试):[https://ccoin.cash/#wallet](https://ccoin.cash/#wallet)
 
 
 ### LTC Testnet
