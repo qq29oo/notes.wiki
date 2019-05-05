@@ -56,6 +56,8 @@
 * Docker镜像:[https://github.com/uphold/docker-litecoin-core](https://github.com/uphold/docker-litecoin-core)
 * 浏览器:[https://chain.so/testnet/ltc](https://chain.so/testnet/ltc)
 * 水龙头:[https://faucet.xblau.com/](https://faucet.xblau.com/)
+* TestTools:[http://testnet.litecointools.com/](http://testnet.litecointools.com/)
+* 浏览器2:[https://tltc.bitaps.com/](https://tltc.bitaps.com/)
 
 **部署Litecoin的命令和BCH类似，不作叙述**
 
