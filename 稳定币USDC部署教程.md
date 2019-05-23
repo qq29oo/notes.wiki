@@ -10,7 +10,7 @@
 **部署基础合约到Ropsten测试网中**
 
 将两本合约直接打开放到Remix中，先编译基础合约（token.sol），然后Deploy到测试网，记录好[基础合约地址](https://ropsten.etherscan.io/address/0xbd134fe29f3e35fc4c1ff00ba43e8d372bfd63e9)
-[pic1]
+![](https://raw.githubusercontent.com/wiki/qq29oo/cryptocurrency/deploy_1.png)
 
 ------
 **部署代理合约到Ropsten测试网中**
