@@ -60,6 +60,7 @@ Remix中打开第三个合约，调用该合约的initialize方法，参数可�
 在该合约下，选择mint方法，填入上面允许增发的地址以及数量，发送交易后，即可看到自己的地址下增加了USDC币
 ![](https://raw.githubusercontent.com/wiki/qq29oo/cryptocurrency/deploy_8.png)
 
+![](https://raw.githubusercontent.com/wiki/qq29oo/cryptocurrency/deploy_9.png)
 ------
 **代币转账**
 
