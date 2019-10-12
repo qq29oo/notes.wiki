@@ -25,9 +25,7 @@
 ### 解决办法
 -------
 
-1. 将莱特币地址用base58check 函数进行解码
-2. 将得到的字符串，把第一个字节从 0x32 修改为 0x5 ，得到新字符串
-3. 新字符串重新编码用base58编码即可
+
 
 
 
@@ -42,3 +40,5 @@
 [https://litecoin-club.info/convert-litecoin-address-to-legacy/](https://litecoin-club.info/convert-litecoin-address-to-legacy/)
 
 [https://bitcoin.stackexchange.com/questions/62781/litecoin-constants-and-prefixes](https://bitcoin.stackexchange.com/questions/62781/litecoin-constants-and-prefixes)
+
+[https://bitcoin.stackexchange.com/questions/85760/p2sh-to-ltc-address-with-m?rq=1](https://bitcoin.stackexchange.com/questions/85760/p2sh-to-ltc-address-with-m?rq=1)
