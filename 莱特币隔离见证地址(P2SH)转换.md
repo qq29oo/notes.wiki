@@ -91,7 +91,7 @@
 
 
 
-
+------------------
 **※ 参考文献** :
  
 [https://blog.trezor.io/litecoins-new-p2sh-segwit-addresses-843633e3e707](https://blog.trezor.io/litecoins-new-p2sh-segwit-addresses-843633e3e707)
