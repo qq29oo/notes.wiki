@@ -50,7 +50,6 @@
 
 ```
 
-
 import java.util.concurrent.CountDownLatch;
 public class ThreadTest {
     public static void main(String[] args) {
@@ -77,3 +76,10 @@ class HoldThread extends Thread {
     }
 }
 ```
+
+得到的结果是2003条线程。
+
+然后，将Dubbo的服务线程最大数配置为4000，远大于本地能创建的java线程数
+
+启动Dubbo服务后，junit单元测试同时开启3000多条线程访问服务的某个接口，在debug下很清晰的看到，dubbo服务在启动了1982的工作线程后，就开始抛出相同的错误了。
+
