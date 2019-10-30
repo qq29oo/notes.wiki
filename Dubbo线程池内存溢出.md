@@ -43,3 +43,46 @@
 首先关注了Caused by: java.lang.OutOfMemoryError: unable to create new native thread，这是个内存溢出的问题，并不是Dubbo的线程池不够导致拒绝接受请求的问题([参考链接](https://www.cnblogs.com/wangdaijun/p/5973564.html))，因为抛出的异常不一样
 
 因此，问题很明显是服务在创建新线程的时候失败，导致抛出unable to create new native thread 这个异常，因此着手复现问题
+
+### 问题复现
+---------
+先是简单的本机一直创建新线程，看看不做任何jvm参数的配置下，本机最大能创建的java线程数
+
+```
+package com.gsae.ms.marketing.service;
+
+import java.util.concurrent.CountDownLatch;
+
+public class ThreadTest {
+
+
+    public static void main(String[] args) {
+
+        //一直创建新线程直到异常
+        for (int i = 0;; i++) {
+            System.out.println("i = " + i);
+            new Thread(new HoldThread()).start();
+        }
+    }
+
+
+}
+
+
+class HoldThread extends Thread {
+    CountDownLatch cdl = new CountDownLatch(1);
+
+
+    public HoldThread() {
+        this.setDaemon(true);
+    }
+
+
+    public void run() {
+        try {
+            cdl.await();
+        } catch (InterruptedException e) {
+        }
+    }
+}
+```
