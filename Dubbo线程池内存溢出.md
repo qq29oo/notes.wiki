@@ -38,3 +38,4 @@
 -------
 简单看了下报错，下意识的以为就是Dubbo的工作线程数不够（默认200），导致了溢出，于是很快的就直接修改了Dubbo provider 的工作线程最大值，[参考的链接](http://dubbo.apache.org/zh-cn/docs/user/references/xml/dubbo-provider.html)
 
+然而修改配置，重启了服务后，依旧报错，才开始认真的分析了出错的地方
