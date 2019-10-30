@@ -83,6 +83,11 @@ class HoldThread extends Thread {
 
 启动Dubbo服务后，junit单元测试同时开启3000多条线程访问服务的某个接口，在debug下很清晰的看到，dubbo服务在启动了1982的工作线程后，就开始抛出相同的错误了。
 
+```
+java.util.concurrent.ThreadPoolExecutor@679e23f3[Running, pool size = 1981, active threads = 1980, queued tasks = 0, completed tasks = 1]
+```
+
+
 因此，产生问题的核心逻辑是: 
 1. dubbo默认设置的工作线程最大值是200条
 2. dubbo线程池默认采用的fixedThreadLocal策略，会一直创建新的线程，一个请求通常就会创建三个线程（接受请求，发起链接（Redis，Mysql），响应请求三个）
@@ -101,7 +106,7 @@ class HoldThread extends Thread {
 
 
 
-*参考链接*
+#### 参考链接
 1. https://blog.csdn.net/pansanday/article/details/79697761
 2. http://dubbo.apache.org/zh-cn/docs/user/references/xml/dubbo-provider.html
 3. https://www.cnblogs.com/xhj123/p/9095278.html
