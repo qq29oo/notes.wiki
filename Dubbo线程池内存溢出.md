@@ -49,15 +49,11 @@
 先是简单的本机一直创建新线程，看看不做任何jvm参数的配置下，本机最大能创建的java线程数
 
 ```
-package com.gsae.ms.marketing.service;
+
 
 import java.util.concurrent.CountDownLatch;
-
 public class ThreadTest {
-
-
     public static void main(String[] args) {
-
         //一直创建新线程直到异常
         for (int i = 0;; i++) {
             System.out.println("i = " + i);
@@ -65,19 +61,14 @@ public class ThreadTest {
         }
     }
 
-
 }
 
 
 class HoldThread extends Thread {
     CountDownLatch cdl = new CountDownLatch(1);
-
-
     public HoldThread() {
         this.setDaemon(true);
     }
-
-
     public void run() {
         try {
             cdl.await();
