@@ -32,3 +32,8 @@
 		... 17 common frames omitted
 	 [DUBBO] An exception was thrown by a user handler while handling an exception event ([id: 0x0e36bb2a, /:34810 => /:20880] EXCEPTION: com.alibaba.dubbo.remoting.ExecutionException: class com.alibaba.dubbo.remoting.transport.dispatcher.all.AllChannelHandler error when process received event .), dubbo version: 2.6.0, current host: 
 ```
+
+
+### 分析历程
+-------
+简单看了下报错，下意识的以为就是Dubbo的工作线程数不够（默认200），导致的溢出，于是很快的就直接修改了Dubbo provider 的工作线程最大值[参考的链接](http://dubbo.apache.org/zh-cn/docs/user/references/xml/dubbo-provider.html)
