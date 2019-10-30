@@ -41,4 +41,5 @@
 然而修改配置，重启了服务后，依旧报错，才开始认真的分析了出错的地方
 
 首先关注了Caused by: java.lang.OutOfMemoryError: unable to create new native thread，这是个内存溢出的问题，并不是Dubbo的线程池不够导致拒绝接受请求的问题([参考链接](https://www.cnblogs.com/wangdaijun/p/5973564.html))，因为抛出的异常不一样
+
 因此，问题很明显是服务在创建新线程的时候失败，导致抛出unable to create new native thread 这个异常，因此着手复现问题
