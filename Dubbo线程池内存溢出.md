@@ -83,16 +83,22 @@ class HoldThread extends Thread {
 
 启动Dubbo服务后，junit单元测试同时开启3000多条线程访问服务的某个接口，在debug下很清晰的看到，dubbo服务在启动了1982的工作线程后，就开始抛出相同的错误了。
 
+如下图的largestPoolSize 和 corePoolSize，maximumPoolSize的关系即可知道
+
 ```
 java.util.concurrent.ThreadPoolExecutor@679e23f3[Running, pool size = 1981, active threads = 1980, queued tasks = 0, completed tasks = 1]
 ```
 
+![](https://github.com/qq29oo/cryptocurrency/blob/master/img/Dubbo_1.png)
 
 因此，产生问题的核心逻辑是: 
 1. dubbo默认设置的工作线程最大值是200条
 2. dubbo线程池默认采用的fixedThreadLocal策略，会一直创建新的线程，一个请求通常就会创建三个线程（接受请求，发起链接（Redis，Mysql），响应请求三个）
 3. 当瞬时很多请求过来的时候，dubbo服务不停的创建线程去处理请求，但由于虚拟机设置等原因，dubbo服务创建了约100+的线程后，jvm无法继续创建新线程了了，就发生了out of memory的异常了，请求就阻塞了，直到超时
 4. 每当新请求过来的时候，dubbo线程池检查当前工作线程的数量，发现依然未达到200条，所以就会继续的去创建线程，但jvm继续创建失败，一直和第3步形成了死循环，直到后续请求都卡死超时
+
+
+
 
 ### 解决方法
 ------
