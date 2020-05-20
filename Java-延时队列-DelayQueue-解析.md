@@ -108,3 +108,9 @@ public class DelayQueueJob implements CommandLineRunner {
 
 ```
 
+然后，在需要使用该延时队列的服务里，调用Spring的Autowired注入后，即可往`delayQueue`里插入需要的任务，需求解决
+
+-----
+
+需求问题：
+1. 使用`delayQueue`，若在队列里插入了任务后，服务宕机，会造成该任务丢失，因此只能够是非重要的任务可以采用该队列
