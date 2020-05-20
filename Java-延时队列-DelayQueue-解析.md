@@ -18,7 +18,7 @@
 -----
 实现步骤：
 
-消息类 / 延时的任务类，继承Delayed
+消息类 / 延时的任务类 `DelayTask`，继承Delayed
 
 由于做了简化，因此只保存了订单号`id`和订单的到期时间`expire`
 
@@ -56,4 +56,55 @@ public class DelayTask extends BaseEntity implements Delayed {
 
 ```
 
+消息消费类 / 延时队列的处理类 `DelayQueueJob`：
+
+维护了一个`DelayTask`的延时队列，同时负责将队列里的超时对象弹出，并处理相应的业务代码
+
+```
+
+public class DelayQueueJob implements CommandLineRunner {
+
+
+    private static Gson gson = new Gson();
+
+    private DelayQueue<DelayTask> delayQueue = new DelayQueue<>();
+
+    //插入延时任务
+    public void addQueue(DelayTask delayTask) {
+        delayQueue.put(delayTask);
+    }
+
+    @Override
+    public void run(String... strings) throws Exception {
+        log.info("初始化延时队列");
+        Executors.newSingleThreadExecutor().execute(new Thread(this::excuteThread));
+    }
+
+
+    /**
+     * 延时任务执行线程
+     */
+    private void excuteThread() {
+        while (true) {
+            try {
+                DelayTask task = delayQueue.take();
+                processTask(task);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+                break;
+            }
+        }
+    }
+
+    private void processTask(DelayTask task) {
+        log.info("执行延时任务：{}", task.getId());
+        //相应的业务逻辑
+        if (order.getStatus() == 2) {
+            //用户点就"已支付"，商户超过15min不确认收款，发送站内信
+        } else if (order.getStatus() == 3) {
+            //商户点击已支付，用户超过15min不确认收款，发送站内信
+        }
+    }
+
+```
 
