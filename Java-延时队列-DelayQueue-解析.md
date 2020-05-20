@@ -13,6 +13,47 @@
 
 ------
 转换思路：
-1. 很明显，该需求的解决办法就是采用延时队列
+1. 很明显，该需求的解决办法就是采用延时队列，采用了 DelayQueue 数据结构
+
+-----
+实现步骤：
+
+消息类 / 延时的任务类，继承Delayed
+
+由于做了简化，因此只保存了订单号`id`和订单的到期时间`expire`
+
+```
+public class DelayTask extends BaseEntity implements Delayed {
+
+
+    private String id;//任务对象
+    private Date expire;// 到期时间
+    public String getId() {
+        return id;
+    }
+    public void setId(String id) {
+        this.id = id;
+    }
+    public Date getExpire() {
+        return expire;
+    }
+    public void setExpire(Date expire) {
+        this.expire = expire;
+    }
+
+    @Override
+    public long getDelay(TimeUnit unit) {
+        return unit.convert(this.expire.getTime() - System.currentTimeMillis(), TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public int compareTo(Delayed o) {
+        
+        return this.expire.getTime() - ((DelayTask) o).expire.getTime() > 0 ? 1 : -1;
+    }
+}
+
+
+```
 
 
