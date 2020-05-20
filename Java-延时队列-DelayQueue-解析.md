@@ -120,6 +120,15 @@ public class DelayQueueJob implements CommandLineRunner {
 
 DelayQueue使用及原理
 
+功能简述：
+延迟队列提供了在指定时间才能获取队列元素的功能，队列头元素是最接近过期的元素。
+没有过期元素的话，使用poll()方法会返回null值，超时判定是通过getDelay(TimeUnit.NANOSECONDS)方法的返回值小于等于0来判断。
+延时队列不能存放空元素。
+延时队列实现了Iterator接口，但iterator()遍历顺序不保证是元素的实际存放顺序。
+
+源码解析
+https://www.cnblogs.com/tong-yuan/p/DelayQueue.html
+
 
 
 
