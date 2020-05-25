@@ -6,6 +6,7 @@
 因此采用注解的方式实现这两个小需求，在方法前面调用注解即可，减少业务代码，优化逻辑
 
 ------
+**分页参数检测实例**
 
 注解接口分页参数检测定义类：`ParamPageCheck`
 
@@ -29,7 +30,7 @@ public @interface ParamPageCheck {
 @Order(3)
 public class ParamPageCheckHandler {
 
-    @Pointcut("@annotation(com.gsae.api.internal.validationHandler.ParamPageCheck)")
+    @Pointcut("@annotation(api.internal.validationHandler.ParamPageCheck)")
     public void paramPageCheckRequire() {
 
     }
@@ -39,7 +40,7 @@ public class ParamPageCheckHandler {
      * 因此读取这两个参数，进行简单的校验并返回即可
      * @param joinPoint
      */
-    @Before(value = "com.gsae.api.internal.validationHandler.ParamPageCheckHandler.paramPageCheckRequire()")
+    @Before(value = "api.internal.validationHandler.ParamPageCheckHandler.paramPageCheckRequire()")
     public void paramPageCheck(JoinPoint joinPoint) {
         if (joinPoint.getArgs().length == 0) {
             return;
@@ -48,7 +49,7 @@ public class ParamPageCheckHandler {
         String pageNo = (String) joinPoint.getArgs()[joinPoint.getArgs().length - 2];
         String pageNum = (String) joinPoint.getArgs()[joinPoint.getArgs().length - 1];
         if (!isInteger(pageNo) || !isInteger(pageNum) || Integer.parseInt(pageNo) < 1 || Integer.parseInt(pageNum) < 0) {
-            throw new HandleException(ExceptionContants.EM12001);
+            //抛出异常
         }
     }
 
