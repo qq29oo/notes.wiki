@@ -55,3 +55,45 @@ public class ParamPageCheckHandler {
 
 }
 ```
+
+-----
+**检查用户是否存在注解**
+用户端权限检测注解接口：`UserAuthCheck`
+
+```
+/**
+ * 用户端接口权限检测
+ */
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface UserAuthCheck {
+
+}
+```
+用户端权限检测注解实现类：`UserAuthCheckHandler`
+
+```
+
+@Component
+@Aspect
+@Slf4j
+@Order(1)
+public class UserAuthCheckHandler {
+
+  @Pointcut("@annotation(api.internal.validationHandler.UserAuthCheck)")
+  public void userAuthCheckRequire(){
+
+  }
+
+  @Before(value = "api.internal.validationHandler.UserAuthCheckHandler.userAuthCheckRequire()")
+  public void userAuthCheck(JoinPoint joinPoint) {
+    if (!((BaseService)joinPoint.getTarget()).checkBeforeExecute()) {
+      //抛出异常给前端等逻辑
+    }
+    log.info("authCheck call");
+  }
+
+}
+
+```
+其中`BaseService`为`Controller`层的基类，包含了对用户状态校验的`checkBeforeExecute()`方法，因此在代码也可以直接调用进行校验
