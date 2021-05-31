@@ -5,3 +5,4 @@
 2. [Java 延时队列 DelayQueue 解析](https://github.com/qq29oo/blockchain/wiki/Java-%E5%BB%B6%E6%97%B6%E9%98%9F%E5%88%97-DelayQueue-%E8%A7%A3%E6%9E%90)
 3. [SpringBoot 自定义注解](https://github.com/qq29oo/notes/wiki/SpringBoot-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%B3%A8%E8%A7%A3)
 4. [Mysql5.7使用group by查询时order by无效问题]()
+5. Dubbo 服务频发超时问题
